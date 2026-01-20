@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - PAPIHA MAKEOVER</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFE5E5;    /* Soft pink */
+            --secondary-color: #FFD1D1;  /* Light pink */
+            --accent-color: #FF9E9E;     /* Rose pink */
+            --text-color: #4A4A4A;       /* Soft gray */
+            --light-bg: #FFF5F5;         /* Cream pink */
+            --dark-bg: #FF6B6B;         /* Coral pink */
+            --white: #FFFFFF;
+            --shadow: rgba(255, 107, 107, 0.1);
+            --gradient-1: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-2: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-bg);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--white) 0%, rgba(255, 229, 229, 0.5) 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.15);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 217, 217, 0.6);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--dark-bg), var(--accent-color), var(--dark-bg));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background-size: 200% auto;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.08);
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 107, 0.3));
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem !important;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 8px;
+            left: 50%;
+            background: linear-gradient(90deg, var(--dark-bg), var(--accent-color));
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--dark-bg) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::after {
+            width: 90%;
+        }
+
+        .gallery-section {
+            padding: 100px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px var(--shadow);
+            transition: all 0.3s ease;
+            aspect-ratio: 4/3;
+            height: 300px;
+            background-color: var(--light-bg);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            transition: all 0.5s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px var(--shadow);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--gradient-2);
+            color: var(--white);
+            padding: 15px;
+            transform: translateY(100%);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        .footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .footer p {
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .gallery-section {
+                padding: 50px 0;
+            }
+            
+            .gallery-item {
+                height: 250px;
+                aspect-ratio: 3/4;
+            }
+        }
+
+        .gradient-heading {
+            background: linear-gradient(45deg, var(--dark-bg), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            display: inline-block;
+            animation: shimmer 3s infinite;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -100% 0; }
+            100% { background-position: 100% 0; }
+        }
+
+        .gallery-caption h5 {
+            font-weight: 600;
+            margin-bottom: 5px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">PAPIHA MAKEOVER</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="gallery-section">
+        <div class="container">
+            <h2 class="text-center mb-5 gradient-heading section-heading" data-aos="fade-up">Our Gallery</h2>
+            <div class="row">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="gallery-item">
+                        <img src="8.jpg" alt="Beauty Service 1">
+                        <div class="gallery-caption">
+                            <h5>Hair Styling</h5>
+                            <p>Professional hair styling services</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="gallery-item">
+                        <img src="9.jpg" alt="Beauty Service 2">
+                        <div class="gallery-caption">
+                            <h5>Makeup</h5>
+                            <p>Expert makeup application</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="gallery-item">
+                        <img src="10.jpg" alt="Beauty Service 3">
+                        <div class="gallery-caption">
+                            <h5>Facial Treatment</h5>
+                            <p>Luxury facial treatments</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="400">
+                    <div class="gallery-item">
+                        <img src="11.jpg" alt="Beauty Service 4">
+                        <div class="gallery-caption">
+                            <h5>Nail Art</h5>
+                            <p>Creative nail designs</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="500">
+                    <div class="gallery-item">
+                        <img src="12.jpg" alt="Beauty Service 5">
+                        <div class="gallery-caption">
+                            <h5>Hair Coloring</h5>
+                            <p>Professional hair coloring</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="600">
+                    <div class="gallery-item">
+                        <img src="13.jpg" alt="Beauty Service 6">
+                        <div class="gallery-caption">
+                            <h5>Bridal Makeup</h5>
+                            <p>Special bridal packages</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="700">
+                    <div class="gallery-item">
+                        <img src="IMG_4603.JPG" alt="Luxury Studio 1">
+                        <div class="gallery-caption">
+                            <h5>Signature Studio</h5>
+                            <p>Concierge-led luxury experience</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="800">
+                    <div class="gallery-item">
+                        <img src="IMG_4604.JPG" alt="Luxury Studio 2">
+                        <div class="gallery-caption">
+                            <h5>Editorial Makeup</h5>
+                            <p>Crafted by award-winning artists</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="900">
+                    <div class="gallery-item">
+                        <img src="IMG_4605.JPG" alt="Luxury Studio 3">
+                        <div class="gallery-caption">
+                            <h5>Bridal Draping</h5>
+                            <p>Camera-perfect bridal looks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="1000">
+                    <div class="gallery-item">
+                        <img src="bridal makeup.jpg" alt="Bridal Makeup Card">
+                        <div class="gallery-caption">
+                            <h5>Bridal Artistry</h5>
+                            <p>HD and airbrush perfection</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="1100">
+                    <div class="gallery-item">
+                        <img src="party makeup.jpg" alt="Party Makeup Card">
+                        <div class="gallery-caption">
+                            <h5>Party Glam</h5>
+                            <p>Editorial-inspired evening looks</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="1200">
+                    <div class="gallery-item">
+                        <img src="hair styling.avif" alt="Hair Styling Card">
+                        <div class="gallery-caption">
+                            <h5>Hair Styling</h5>
+                            <p>Signature blowouts and waves</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4>PAPIHA MAKEOVER</h4>
+                    <p>Luxury, editorial-grade beauty led by senior artists and dermatologists. Expect concierge care, clean protocols, and results that photograph flawlessly.</p>
+                    <div class="d-flex gap-3 align-items-center flex-wrap">
+                        <a href="contact.html" class="btn btn-light btn-sm fw-semibold px-3">Book Consultation</a>
+                        <div class="social-icons">
+                                <a href="https://www.facebook.com/papiha.makeover" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="Facebook" data-bs-content="Follow us on Facebook for latest updates" aria-label="Visit our Facebook page">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                                     <a href="https://www.instagram.com/papiha_makeover?utm_source=ig_web_button_share_sheet&amp;igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="Instagram" data-bs-content="Check out our latest work on Instagram" aria-label="Visit our Instagram profile">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                                     <a href="https://wa.me/+919997654759" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="WhatsApp" data-bs-content="Contact us on WhatsApp for quick responses" aria-label="Contact us on WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                                     <a href="https://youtube.com/@amitamahar3581?si=C5d3IIJg1zhhMv8z" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="YouTube" data-bs-content="Watch our makeup tutorials on YouTube" aria-label="Visit our YouTube channel">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h4>Studios</h4>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt"></i> Tanakpur, Near JB Hotel, Uttarakhand 262309</p>
+                    <p class="mb-1"><i class="fas fa-clock"></i> Mon-Sun: 10 AM - 10 PM</p>
+                    <p class="mb-0"><i class="fas fa-phone"></i> +91 9997654759</p>
+                </div>
+                <div class="col-lg-3 col-md-3 col-6">
+                    <h4>Services</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-white">Bridal &amp; Pre-Bridal</a></li>
+                        <li><a href="services.html" class="text-white">Editorial &amp; Party</a></li>
+                        <li><a href="services.html" class="text-white">Skin &amp; Derma Facials</a></li>
+                        <li><a href="services.html" class="text-white">Hair Colour &amp; Styling</a></li>
+                        <li><a href="services.html" class="text-white">Nails, Lashes &amp; Brows</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-12">
+                    <h4>Connect</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white" aria-label="Learn about the collective">About the Collective</a></li>
+                        <li><a href="gallery.html" class="text-white" aria-label="View portfolio and case studies">Portfolio &amp; Case Studies</a></li>
+                        <li><a href="contact.html" class="text-white" aria-label="Book a trial appointment">Book a Trial</a></li>
+                        <li><a href="#" class="text-white" aria-label="View privacy and hygiene standards">Privacy &amp; Hygiene Standards</a></li>
+                        <li><a href="#" class="text-white" aria-label="View careers and partnerships opportunities">Careers &amp; Partnerships</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center text-center text-md-start">
+                <p class="mb-0">&copy; 2025 PAPIHA MAKEOVER. Luxury Beauty Studio. All Rights Reserved.</p>
+                <p class="mb-0">Crafted with care for elevated experiences.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Initialize popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+    </script>
+</body>
+</html>

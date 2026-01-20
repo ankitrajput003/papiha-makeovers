@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - PAPIHA MAKEOVER</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFE5E5;    /* Soft pink */
+            --secondary-color: #FFD1D1;  /* Light pink */
+            --accent-color: #FF9E9E;     /* Rose pink */
+            --text-color: #4A4A4A;       /* Soft gray */
+            --light-bg: #FFF5F5;         /* Cream pink */
+            --dark-bg: #FF6B6B;         /* Coral pink */
+            --white: #FFFFFF;
+            --shadow: rgba(255, 107, 107, 0.1);
+            --gradient-1: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-2: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-bg);
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, var(--white) 0%, rgba(255, 229, 229, 0.5) 100%);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(255, 107, 107, 0.15);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid rgba(255, 217, 217, 0.6);
+        }
+
+        .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--dark-bg), var(--accent-color), var(--dark-bg));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background-size: 200% auto;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.08);
+            filter: drop-shadow(0 4px 8px rgba(255, 107, 107, 0.3));
+        }
+
+        .nav-link {
+            color: var(--text-color) !important;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem !important;
+            transition: all 0.3s ease;
+            position: relative;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            bottom: 8px;
+            left: 50%;
+            background: linear-gradient(90deg, var(--dark-bg), var(--accent-color));
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: var(--dark-bg) !important;
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::after {
+            width: 90%;
+        }
+
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .about-hero {
+            text-align: center;
+            margin-bottom: 80px;
+            padding: 60px 0;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(120deg, var(--dark-bg), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .about-hero p {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .about-content {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.12);
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 217, 217, 0.5);
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .about-content h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-2);
+            border-radius: 2px;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: var(--text-color);
+        }
+
+        .about-image {
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.15);
+            transition: all 0.4s ease;
+            overflow: hidden;
+            border: 8px solid var(--white);
+        }
+
+        .about-image:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(255, 107, 107, 0.2);
+        }
+
+        .values-section {
+            background: var(--white);
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 20px;
+        }
+
+        .values-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .values-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            background: linear-gradient(120deg, var(--dark-bg), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .values-header p {
+            font-size: 1.15rem;
+            color: var(--text-color);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            height: 100%;
+        }
+
+        .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(255, 107, 107, 0.2);
+            border-color: rgba(255, 107, 107, 0.5);
+        }
+
+        .value-icon {
+            font-size: 3.5rem;
+            color: var(--dark-bg);
+            margin-bottom: 20px;
+        }
+
+        .value-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark-bg);
+        }
+
+        .value-card p {
+            color: var(--text-color);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .why-choose-section {
+            background: var(--gradient-1);
+            padding: 80px 0;
+            margin: 80px 0;
+            border-radius: 20px;
+        }
+
+        .why-choose-header {
+            text-align: center;
+            margin-bottom: 60px;
+            color: var(--dark-bg);
+        }
+
+        .why-choose-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--dark-bg);
+        }
+
+        .why-choose-header p {
+            color: var(--text-color);
+            font-size: 1.1rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            flex-shrink: 0;
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: var(--dark-bg);
+            border: 2px solid rgba(255, 107, 107, 0.3);
+        }
+
+        .benefit-text h3 {
+            font-size: 1.3rem;
+            color: var(--dark-bg);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .benefit-text p {
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 60px 0;
+            margin-top: 80px;
+        }
+
+        .cta-section h2 {
+            font-size: 2.3rem;
+            margin-bottom: 25px;
+            background: linear-gradient(120deg, var(--dark-bg), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--gradient-2);
+            color: var(--white);
+            padding: 18px 50px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            color: var(--white);
+        }
+
+        .cta-description {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 30px;
+        }
+
+        .footer {
+            background: var(--dark-bg);
+            color: var(--white);
+            padding: 60px 0 30px;
+            margin-top: 50px;
+        }
+
+        .footer h4 {
+            color: var(--white);
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+        }
+
+        .footer p {
+            color: var(--white);
+            opacity: 0.9;
+        }
+
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5rem;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-hero p {
+                font-size: 1.1rem;
+            }
+
+            .about-content {
+                padding: 30px;
+            }
+
+            .about-content h2 {
+                font-size: 2rem;
+            }
+
+            .values-section {
+                padding: 50px 0;
+            }
+
+            .why-choose-section {
+                padding: 50px 0;
+            }
+
+            .benefit-item {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">PAPIHA MAKEOVER</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="about-section">
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="about-hero" data-aos="fade-down">
+                <h1>About PAPIHA MAKEOVER</h1>
+                <p>Luxury, Editorial-Grade Beauty Led By Senior Artists &amp; Dermatologists</p>
+            </div>
+
+            <!-- Main About Content -->
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-content">
+                        <h2>Our Story</h2>
+                        <p>Welcome to PAPIHA MAKEOVER, where beauty meets expertise. We're not just another makeup studio—we're a collective of award-winning artists, dermatologists, and beauty specialists united by a singular passion: creating transformative beauty experiences that leave you feeling confident, radiant, and absolutely flawless.</p>
+                        <p>Founded on principles of excellence and client-centric luxury, we've built our reputation through meticulous attention to detail, clinical knowledge, and an unwavering commitment to results. Every service is tailored, every technique refined, and every moment curated for your comfort.</p>
+                        <p>From intimate trials to editorial photoshoots, from bridal draping to clinical skin treatments, we bring a level of professionalism and artistry that photographs beautifully and lasts impeccably.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <img src="studio images.jpeg" alt="Our Professional Studio" class="img-fluid about-image">
+                </div>
+            </div>
+
+            <!-- Mission Section -->
+            <div class="mission-section" data-aos="fade-up">
+                <div class="container">
+                    <div class="mission-content">
+                        <h2>✨ Our Mission</h2>
+                        <p>To deliver exceptional, results-driven beauty services through the lens of luxury and clinical precision. We're committed to enhancing your natural beauty while ensuring an elevated, concierge-quality experience where your comfort and vision are always paramount.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Values Section -->
+            <div class="values-section" data-aos="fade-up">
+                <div class="container">
+                    <div class="values-header">
+                        <h2>Our Core Values</h2>
+                        <p>Built on principles that define everything we do</p>
+                    </div>
+                    <div class="row g-4">
+                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                            <div class="value-card">
+                                <div class="value-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <h3>Excellence</h3>
+                                <p>Senior-level artistry, precision techniques, and clinical standards in every service we deliver.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                            <div class="value-card">
+                                <div class="value-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <h3>Client-Centric Care</h3>
+                                <p>Your comfort, vision, and satisfaction are always at the heart of everything we create.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                            <div class="value-card">
+                                <div class="value-icon">
+                                    <i class="fas fa-shield-alt"></i>
+                                </div>
+                                <h3>Clean Protocols</h3>
+                                <p>Hygiene standards that exceed industry requirements to ensure your safety and peace of mind.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why Choose Us Section -->
+            <div class="why-choose-section" data-aos="fade-up">
+                <div class="container">
+                    <div class="why-choose-header">
+                        <h2>Why Choose PAPIHA MAKEOVER?</h2>
+                        <p>Experience the difference that expertise and dedication make</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-lg-6" data-aos="fade-right">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-crown"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Award-Winning Artists</h3>
+                                    <p>Our team consists of senior beauty professionals recognized for excellence in editorial, bridal, and clinical work.</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Dermatologically Approved</h3>
+                                    <p>All skincare services are designed in consultation with dermatologists for optimal skin health and results.</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-hand-holding-heart"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Concierge Experience</h3>
+                                    <p>Personalized consultations, custom service planning, and dedicated support throughout your beauty journey.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6" data-aos="fade-left">
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Photography-Ready Results</h3>
+                                    <p>Every look is engineered to photograph flawlessly, whether for your wedding day or social media moments.</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-leaf"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Premium Products</h3>
+                                    <p>Only luxury, professional-grade products that deliver visible results and maintain skin integrity.</p>
+                                </div>
+                            </div>
+                            <div class="benefit-item">
+                                <div class="benefit-icon">
+                                    <i class="fas fa-hourglass-end"></i>
+                                </div>
+                                <div class="benefit-text">
+                                    <h3>Long-Lasting Wear</h3>
+                                    <p>Advanced techniques ensure your beauty looks fresh and flawless from morning through evening.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section" data-aos="fade-up">
+                <h2>Ready to Experience Luxury Beauty?</h2>
+                <p class="cta-description">Book your consultation with our team of experts today.</p>
+                <a href="contact.html" class="cta-btn">Schedule Your Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4 col-md-6">
+                    <h4>PAPIHA MAKEOVER</h4>
+                    <p>Luxury, editorial-grade beauty led by senior artists and dermatologists. Expect concierge care, clean protocols, and results that photograph flawlessly.</p>
+                    <div class="d-flex gap-3 align-items-center flex-wrap">
+                        <a href="contact.html" class="btn btn-light btn-sm fw-semibold px-3">Book Consultation</a>
+                        <div class="social-icons">
+                                <a href="https://www.facebook.com/papiha.makeover" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="Facebook" data-bs-content="Follow us on Facebook for latest updates" aria-label="Follow us on Facebook">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                                     <a href="https://www.instagram.com/papiha_makeover?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="Instagram" data-bs-content="Check out our latest work on Instagram" aria-label="Check us out on Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                                     <a href="https://wa.me/+919997654759" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="WhatsApp" data-bs-content="Contact us on WhatsApp for quick responses" aria-label="Contact us on WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                                     <a href="https://youtube.com/@amitamahar3581?si=C5d3IIJg1zhhMv8z" target="_blank" rel="noopener" data-bs-toggle="popover" data-bs-placement="top" 
+                                         title="YouTube" data-bs-content="Watch our makeup tutorials on YouTube" aria-label="Watch us on YouTube">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-3 col-6">
+                    <h4>Studios</h4>
+                    <p class="mb-1"><i class="fas fa-map-marker-alt"></i> Tanakpur, Near JB Hotel, Uttarakhand 262309</p>
+                    <p class="mb-1"><i class="fas fa-clock"></i> Mon-Sun: 10 AM - 10 PM</p>
+                    <p class="mb-0"><i class="fas fa-phone"></i> +91 9997654759</p>
+                </div>
+                <div class="col-lg-3 col-md-3 col-6">
+                    <h4>Services</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="services.html" class="text-white">Bridal &amp; Pre-Bridal</a></li>
+                        <li><a href="services.html" class="text-white">Editorial &amp; Party</a></li>
+                        <li><a href="services.html" class="text-white">Skin &amp; Derma Facials</a></li>
+                        <li><a href="services.html" class="text-white">Hair Colour &amp; Styling</a></li>
+                        <li><a href="services.html" class="text-white">Nails, Lashes &amp; Brows</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-12">
+                    <h4>Connect</h4>
+                    <ul class="list-unstyled">
+                        <li><a href="about.html" class="text-white">About the Collective</a></li>
+                        <li><a href="gallery.html" class="text-white">Portfolio &amp; Case Studies</a></li>
+                        <li><a href="contact.html" class="text-white">Book a Trial</a></li>
+                        <li><a href="#" class="text-white">Privacy &amp; Hygiene Standards</a></li>
+                        <li><a href="#" class="text-white">Careers &amp; Partnerships</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-center text-center text-md-start">
+                <p class="mb-0">&copy; 2025 PAPIHA MAKEOVER. Luxury Beauty Studio. All Rights Reserved.</p>
+                <p class="mb-0">Crafted with care for elevated experiences.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS Animation JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+
+        // Initialize popovers
+        var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'));
+        var popoverList = popoverTriggerList.map(function (popoverTriggerEl) {
+            return new bootstrap.Popover(popoverTriggerEl);
+        });
+    </script>
+</body>
+</html>
